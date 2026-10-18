@@ -1,0 +1,23 @@
+[project]
+name = "pytest-django-admin-kit-examples"
+version = "0.1.0"
+description = "Side-by-side Django admin tests in pytest-playwright and pytest-django-admin-kit"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.2",
+    "pytest>=8.0",
+    "pytest-django>=4.9",
+    "pytest-playwright>=0.7",
+    "pytest-django-admin-kit>=1.0.0",
+]
+
+# A demo project, not a package: uv installs the dependencies and nothing else.
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "demo.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
