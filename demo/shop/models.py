@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 
 
@@ -21,3 +22,9 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+
+    # A rule about two fields together, so the admin form shows an error that belongs to
+    # no single field.
+    def clean(self):
+        if self.is_active and self.category_id is None:
+            raise ValidationError("An active product must have a category.")
