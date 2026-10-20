@@ -9,8 +9,15 @@ from demo.shop.models import Product
 def test_login_playwright(page, live_server, admin_user):
     client = Client()
     client.force_login(admin_user)
+
     name = settings.SESSION_COOKIE_NAME
-    page.context.add_cookies([{"name": name, "value": client.cookies[name].value, "url": live_server.url}])
+    page.context.add_cookies([
+        {
+          "name": name,
+          "value": client.cookies[name].value,
+          "url": live_server.url
+        }
+    ])
 
     url = live_server.url + reverse("admin:shop_product_changelist")
     page.goto(url)
