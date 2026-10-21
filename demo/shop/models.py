@@ -4,6 +4,8 @@ from django.db import models
 
 class Category(models.Model):
     name = models.CharField(max_length=100)
+    # The admin draws a date-time as two inputs, one for the date and one for the time.
+    published_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         verbose_name_plural = "categories"

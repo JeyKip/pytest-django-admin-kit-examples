@@ -60,3 +60,8 @@ USE_TZ = True
 TIME_ZONE = "UTC"
 
 LANGUAGE_CODE = "en-us"
+
+# Widget classes that teach pytest-django-admin-kit form controls it doesn't read yet.
+DJANGO_ADMIN_KIT = {
+    "widgets": ["demo.shop.kit_widgets.SplitDateTimeWidget"],
+}
