@@ -198,7 +198,7 @@ wheels = [
 
 [[package]]
 name = "pytest-django-admin-kit"
-version = "1.0.0"
+version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
@@ -207,9 +207,9 @@ dependencies = [
     { name = "pytest-django" },
     { name = "pytest-playwright" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/44/43/81baa798e96200f36ad50418df0f8a98a51bf6bf61dab6d843eb858b7fda/pytest_django_admin_kit-1.0.0.tar.gz", hash = "sha256:fea0416fc88dccefbaea96c22387622e31e9a50363645efc2a89af874dd269cb", size = 138899, upload-time = "2026-10-13T17:36:06.749Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/49/7b/19fd77a539e3eda985ab8557f0c05c1006a8a9d73a200a85504afdcba20c/pytest_django_admin_kit-1.1.0.tar.gz", hash = "sha256:ec6eb6e49b2b6a25423578edcdd98df5189aec404490e52112bd0bcbfcf3bc3d", size = 159706, upload-time = "2026-11-04T23:33:39.684Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fc/6c/859008494d25bd954c1cb981b77dda8afed4aeffcc1f128e02e5332b238c/pytest_django_admin_kit-1.0.0-py3-none-any.whl", hash = "sha256:c6779fc267e66d523015e63afab60ba4d5c786b1c4feb9e46b6dd55e33f7483a", size = 54375, upload-time = "2026-10-13T17:36:05.237Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/01/febf019b577a6bd5d5cf956a1e00285453fd3792135cfb2ddd391b54dd21/pytest_django_admin_kit-1.1.0-py3-none-any.whl", hash = "sha256:88210770090419abc56a95d0613dfce6caf27bdd6f251fa6acdd955e3bb6b53a", size = 59795, upload-time = "2026-11-04T23:33:37.698Z" },
 ]
 
 [[package]]
@@ -229,7 +229,7 @@ requires-dist = [
     { name = "django", specifier = ">=5.2" },
     { name = "pytest", specifier = ">=8.0" },
     { name = "pytest-django", specifier = ">=4.9" },
-    { name = "pytest-django-admin-kit", specifier = ">=1.0.0" },
+    { name = "pytest-django-admin-kit", specifier = ">=1.1.0" },
     { name = "pytest-playwright", specifier = ">=0.7" },
 ]
 
