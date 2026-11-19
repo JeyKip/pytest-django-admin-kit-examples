@@ -31,7 +31,8 @@ A test ending in `_playwright` uses only pytest-playwright and pytest-django. A 
 - `Product`: a name, a unique SKU, a price, an active flag, a release date and an optional
   category.
 
-The admin is Django's own, mounted at `/admin/`, with nothing custom.
+The admin is Django's own, mounted at `/admin/`. The product changelist adds a search by name
+and SKU, a filter on the active flag, and a "Deactivate selected products" action.
 
 ## Running the tests
 

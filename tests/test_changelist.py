@@ -83,3 +83,75 @@ def test_changelist_match_admin_kit(admin_ui, admin_user, products):
             "price": lambda row, cell: cell.value.endswith(".99"),
         },
     ])
+
+
+def test_changelist_search_playwright(admin_page, live_server, products):
+    page = admin_page
+    page.goto(live_server.url + reverse("admin:shop_product_changelist"))
+
+    page.locator("#searchbar").fill("SKU-2")
+    page.locator('#changelist-search input[type="submit"]').click()
+
+    expect(page.locator("#searchbar")).to_have_value("SKU-2")
+    expect(page.locator("#result_list tbody tr")).to_have_count(1)
+    expect(page.locator("#result_list tbody .field-name")).to_have_text(["Gadget"])
+
+
+def test_changelist_search_admin_kit(admin_ui, admin_user, products):
+    admin_ui.login(admin_user)
+    page = admin_ui.list(Product)
+
+    page.search("SKU-2")
+
+    assert page.search_term == "SKU-2"
+    assert page.count == 1
+    assert page.contains({"name": "Gadget"})
+
+
+def test_changelist_filter_playwright(admin_page, live_server, products):
+    page = admin_page
+    page.goto(live_server.url + reverse("admin:shop_product_changelist"))
+
+    filter_ = page.locator('#changelist-filter [data-filter-title="is active"]')
+    filter_.get_by_role("link", name="No", exact=True).click()
+
+    expect(filter_.locator("li.selected")).to_have_text("No")
+    expect(page.locator("#result_list tbody tr")).to_have_count(1)
+    expect(page.locator("#result_list tbody .field-name")).to_have_text(["Gadget"])
+
+
+def test_changelist_filter_admin_kit(admin_ui, admin_user, products):
+    admin_ui.login(admin_user)
+    page = admin_ui.list(Product)
+
+    page.filters["is_active"].apply("No")
+
+    assert page.filters["is_active"].selected == "No"
+    assert page.count == 1
+    assert page.contains({"name": "Gadget"})
+
+
+def test_changelist_sort_playwright(admin_page, live_server, products):
+    page = admin_page
+    page.goto(live_server.url + reverse("admin:shop_product_changelist"))
+
+    # The first click sorts ascending, the second one turns it around.
+    header = page.locator("#result_list thead th.column-price")
+    header.locator("div.text a").click()
+    expect(header).to_contain_class("ascending")
+    header.locator("div.text a").click()
+
+    expect(header).to_contain_class("descending")
+    expect(page.locator("#result_list tbody .field-name")).to_have_text(
+        ["Gadget", "Widget", "Bolt"]
+    )
+
+
+def test_changelist_sort_admin_kit(admin_ui, admin_user, products):
+    admin_ui.login(admin_user)
+    page = admin_ui.list(Product)
+
+    page.sort("-price")
+
+    assert page.sorted_columns == ["-price"]
+    assert [row["name"].value for row in page.rows] == ["Gadget", "Widget", "Bolt"]
