@@ -30,3 +30,20 @@ class Product(models.Model):
     def clean(self):
         if self.is_active and self.category_id is None:
             raise ValidationError("An active product must have a category.")
+
+
+# Its fields are the ones the admin has special controls for; see `BundleAdmin`.
+class Bundle(models.Model):
+    name = models.CharField(max_length=100)
+    manual = models.FileField(upload_to="manuals", blank=True)
+    products = models.ManyToManyField(Product, blank=True)
+    main_product = models.ForeignKey(
+        Product, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    category = models.ForeignKey(
+        Category, on_delete=models.PROTECT, null=True, blank=True, related_name="+"
+    )
+    other_categories = models.ManyToManyField(Category, blank=True, related_name="+")
+
+    def __str__(self):
+        return self.name

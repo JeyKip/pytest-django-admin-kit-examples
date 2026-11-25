@@ -25,11 +25,13 @@ A test ending in `_playwright` uses only pytest-playwright and pytest-django. A 
 
 ## The demo project
 
-`demo/` is a small Django project with one app, `shop`, whose admin registers two models:
+`demo/` is a small Django project with one app, `shop`, whose admin registers three models:
 
 - `Category`: a name.
 - `Product`: a name, a unique SKU, a price, an active flag, a release date and an optional
   category.
+- `Bundle`: a name, a manual to upload, and products and categories chosen through
+  `filter_horizontal`, `autocomplete_fields` and `raw_id_fields`.
 
 The admin is Django's own, mounted at `/admin/`. The product changelist adds a search by name
 and SKU, a filter on the active flag, and a "Deactivate selected products" action.

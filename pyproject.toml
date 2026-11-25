@@ -9,7 +9,7 @@ dependencies = [
     "pytest>=8.0",
     "pytest-django>=4.9",
     "pytest-playwright>=0.7",
-    "pytest-django-admin-kit>=1.2.0",
+    "pytest-django-admin-kit>=1.3.0",
 ]
 
 # A demo project, not a package: uv installs the dependencies and nothing else.

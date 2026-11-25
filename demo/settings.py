@@ -53,6 +53,11 @@ DATABASES = {
 
 STATIC_URL = "/static/"
 
+MEDIA_URL = "/media/"
+
+# Tests upload to a temporary folder; this one is only for `manage.py runserver`.
+MEDIA_ROOT = BASE_DIR / "media"
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 USE_TZ = True
