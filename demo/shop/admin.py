@@ -1,6 +1,6 @@
 from django.contrib import admin, messages
 
-from demo.shop.models import Bundle, Category, Product
+from demo.shop.models import Bundle, Category, Delivery, Order, OrderLine, Product
 
 
 @admin.register(Category)
@@ -28,3 +28,24 @@ class BundleAdmin(admin.ModelAdmin):
     filter_horizontal = ["products"]
     autocomplete_fields = ["main_product"]
     raw_id_fields = ["category", "other_categories"]
+
+
+class OrderLineInline(admin.TabularInline):
+    model = OrderLine
+    extra = 1
+    max_num = 3
+
+
+class DeliveryInline(admin.StackedInline):
+    model = Delivery
+    extra = 0
+    classes = ["collapse"]
+
+
+@admin.register(Order)
+class OrderAdmin(admin.ModelAdmin):
+    list_display = ["customer", "reference", "placed_on", "is_paid"]
+    list_editable = ["reference", "is_paid"]
+    date_hierarchy = "placed_on"
+    ordering = ["pk"]
+    inlines = [OrderLineInline, DeliveryInline]

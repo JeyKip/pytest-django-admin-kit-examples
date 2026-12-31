@@ -47,3 +47,48 @@ class Bundle(models.Model):
 
     def __str__(self):
         return self.name
+
+
+# It is edited in place on the changelist and together with its lines and deliveries on the
+# form; see `OrderAdmin`.
+class Order(models.Model):
+    customer = models.CharField(max_length=100)
+    reference = models.CharField(max_length=20, unique=True)
+    placed_on = models.DateField()
+    is_paid = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.reference
+
+
+class OrderLine(models.Model):
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="lines")
+    product = models.ForeignKey(Product, on_delete=models.PROTECT)
+    quantity = models.PositiveIntegerField(default=1)
+    note = models.CharField(max_length=100, blank=True)
+
+    class Meta:
+        # A rule across the lines of an order, so its error belongs to no single line.
+        constraints = [
+            models.UniqueConstraint(fields=["order", "product"], name="unique_order_product"),
+        ]
+
+    def __str__(self):
+        return f"{self.quantity} x {self.product}"
+
+    # A rule about two fields together, so its error belongs to the line as a whole.
+    def clean(self):
+        if self.quantity is not None and self.quantity > 10 and not self.note:
+            raise ValidationError("A line of more than 10 needs a note.")
+
+
+class Delivery(models.Model):
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="deliveries")
+    address = models.CharField(max_length=100)
+    delivered_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        verbose_name_plural = "deliveries"
+
+    def __str__(self):
+        return self.address

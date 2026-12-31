@@ -20,4 +20,4 @@ class SplitDateTimeWidget:
         self._part(field, 1).fill(value.strftime("%H:%M:%S"))
 
     def _part(self, field, index):
-        return field.native.locator(f'[name="{field.name}_{index}"]')
+        return field.native.locator(f'[name="{field.html_name}_{index}"]')
